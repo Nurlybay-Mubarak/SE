@@ -170,4 +170,14 @@ describe('validateInterval — AC mapping', () => {
     validateInterval(makeDraft(630, 690), makeRooms(), bookings, currentTime);
     expect(JSON.stringify(bookings)).toBe(before);
   });
+
+  // T20 — Issue #2 regression: the over-limit message must name the actual
+  // requested duration (e.g. "121 minutes") and the 120-minute limit, so the
+  // user gets actionable feedback instead of a generic sentence.
+  it('T20 720–841 121 min: message names the actual duration and the limit', () => {
+    const result = validateInterval(makeDraft(720, 841), makeRooms(), makeBookings(), currentTime);
+    expect(result.available).toBe(false);
+    expect(hasReason(result.reasons, '121 minutes')).toBe(true);
+    expect(hasReason(result.reasons, '120')).toBe(true);
+  });
 });

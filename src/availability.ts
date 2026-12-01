@@ -29,7 +29,11 @@ export function validateInterval(
 
   // AC2: Reject booking longer than 120 minutes
   if (draft.end - draft.start > MAX_BOOKING_MINUTES) {
-    reasons.push('Booking cannot be longer than 120 minutes.');
+    const requested = draft.end - draft.start;
+    reasons.push(
+      `Booking is ${requested} minutes, which is over the ${MAX_BOOKING_MINUTES}-minute limit. ` +
+        `Please shorten it to ${MAX_BOOKING_MINUTES} minutes or less.`,
+    );
   }
 
   const room = rooms.find((r) => r.id === draft.roomId);
